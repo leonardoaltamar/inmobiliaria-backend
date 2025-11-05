@@ -1,0 +1,63 @@
+### Inmobiliaria API Tests
+### Url base
+@baseUrl = http://localhost:5249
+
+### 1. Test - Crear un propietario (Owner)
+POST {{baseUrl}}/api/owners
+Content-Type: application/json
+
+{
+  "name": "Juan Pérez",
+  "address": "Calle 123 #45-67, Bogotá",
+  "photo": "https://example.com/juan.jpg",
+  "birthday": "1980-05-15T00:00:00"
+}
+
+### 2. Test - Obtener todos los propietarios
+GET {{baseUrl}}/api/owners
+
+### 3. Test - Crear una propiedad
+POST {{baseUrl}}/api/properties
+Content-Type: application/json
+
+{
+  "name": "Casa en La Zona Rosa",
+  "address": "Carrera 15 #93-45, Bogotá",
+  "price": 350000000,
+  "codeInternal": "PROP-001",
+  "year": 2020,
+  "idOwner": 1
+}
+
+### 4. Test - Obtener todas las propiedades
+GET {{baseUrl}}/api/properties
+
+### 5. Test - Obtener propiedades con filtros
+GET {{baseUrl}}/api/properties?minPrice=300000000&maxPrice=400000000
+
+### 6. Test - Obtener propiedad por ID
+GET {{baseUrl}}/api/properties/1
+
+### 7. Test - Crear un trace de propiedad
+POST {{baseUrl}}/api/propertytraces
+Content-Type: application/json
+
+{
+  "dateSale": "2024-11-03T10:30:00",
+  "name": "Venta inicial",
+  "value": 350000000,
+  "tax": 17500000,
+  "idProperty": 1
+}
+
+### 8. Test - Obtener traces de una propiedad
+GET {{baseUrl}}/api/propertytraces/property/1
+
+### 9. Test - Subir imagen a propiedad (requiere archivo)
+# POST {{baseUrl}}/api/propertyimages/property/1
+# Content-Type: multipart/form-data
+# 
+# file=@path/to/image.jpg
+
+### 10. Test - Obtener imágenes de una propiedad
+GET {{baseUrl}}/api/propertyimages/property/1

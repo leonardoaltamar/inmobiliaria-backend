@@ -1,0 +1,6 @@
+@inmobiliaria_backend_HostAddress = http://localhost:5249
+
+GET {{inmobiliaria_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
