@@ -1,0 +1,285 @@
+{
+  "info": {
+    "name": "Inmobiliaria API",
+    "description": "API REST completa para sistema inmobiliario con Clean Architecture",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5249",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "👤 OWNERS",
+      "item": [
+        {
+          "name": "GET - Obtener todos los propietarios",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/owners",
+              "host": ["{{base_url}}"],
+              "path": ["api", "owners"]
+            }
+          }
+        },
+        {
+          "name": "POST - Crear propietario Roberto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Roberto Silva Medina\",\n  \"address\": \"Carrera 11 #85-32, Chapinero Norte, Bogotá\",\n  \"photo\": \"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150\",\n  \"birthday\": \"1978-08-15T00:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/owners",
+              "host": ["{{base_url}}"],
+              "path": ["api", "owners"]
+            }
+          }
+        },
+        {
+          "name": "POST - Crear propietario María",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"María Elena García\",\n  \"address\": \"Avenida 19 #120-30, Usaquén, Bogotá\",\n  \"photo\": \"https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150\",\n  \"birthday\": \"1985-03-20T00:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/owners",
+              "host": ["{{base_url}}"],
+              "path": ["api", "owners"]
+            }
+          }
+        },
+        {
+          "name": "GET - Obtener propietario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/owners/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "owners", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏠 PROPERTIES",
+      "item": [
+        {
+          "name": "GET - Obtener todas las propiedades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/properties",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "POST - Crear Apartamento Zona Rosa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Apartamento Moderno Zona Rosa\",\n  \"address\": \"Carrera 13 #93-15, Zona Rosa, Bogotá\",\n  \"price\": 450000000,\n  \"codeInternal\": \"ZR-APT-001\",\n  \"year\": 2022,\n  \"idOwner\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/properties",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "POST - Crear Casa Chapinero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Casa Familiar Chapinero\",\n  \"address\": \"Calle 72 #11-45, Chapinero, Bogotá\",\n  \"price\": 650000000,\n  \"codeInternal\": \"CH-CASA-002\",\n  \"year\": 2020,\n  \"idOwner\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/properties",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "GET - Filtrar por precio (400M-500M)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/properties?minPrice=400000000&maxPrice=500000000",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "minPrice",
+                  "value": "400000000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "500000000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET - Buscar por nombre (casa)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/properties/search?query=casa",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "casa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET - Propiedades por propietario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/properties?idOwner=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "idOwner",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🖼️ PROPERTY IMAGES",
+      "item": [
+        {
+          "name": "POST - Agregar imagen propiedad 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file\": \"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800\",\n  \"enabled\": true,\n  \"idProperty\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/propertyimages",
+              "host": ["{{base_url}}"],
+              "path": ["api", "propertyimages"]
+            }
+          }
+        },
+        {
+          "name": "GET - Obtener imágenes de propiedad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/propertyimages/property/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "propertyimages", "property", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 PROPERTY TRACES",
+      "item": [
+        {
+          "name": "POST - Agregar trace venta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateSale\": \"2024-11-03T14:30:00\",\n  \"name\": \"Venta Inicial\",\n  \"value\": 450000000,\n  \"tax\": 22500000,\n  \"idProperty\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/propertytraces",
+              "host": ["{{base_url}}"],
+              "path": ["api", "propertytraces"]
+            }
+          }
+        },
+        {
+          "name": "GET - Obtener traces de propiedad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/propertytraces/property/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "propertytraces", "property", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

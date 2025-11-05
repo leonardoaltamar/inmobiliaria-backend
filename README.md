@@ -198,6 +198,42 @@ Todas con sus respectivos índices y restricciones de integridad referencial.
 
 ## Próximas Mejoras
 - [ ] Autenticación y autorización
+- [ ] Paginación en endpoints
+- [ ] Cache con Redis
+- [ ] Logs estructurados
+- [ ] Docker containerization
+
+## 🧪 Pruebas con Postman
+
+### Guía Completa
+Consulta el archivo [`POSTMAN_GUIDE.md`](./POSTMAN_GUIDE.md) para una guía detallada paso a paso de cómo probar todos los endpoints de la API.
+
+### Colección de Postman
+Importa el archivo [`Inmobiliaria_API.postman_collection.json`](./Inmobiliaria_API.postman_collection.json) directamente en Postman para tener todos los requests preconfigurados.
+
+### Configuración rápida
+1. **Importar colección** en Postman
+2. **Crear Environment** con variable:
+   - `base_url`: `http://localhost:5249`
+3. **Ejecutar aplicación**: `dotnet run`
+4. **Probar endpoints** siguiendo el orden de la guía
+
+### Endpoints principales
+- ✅ **GET** `/api/properties` - Lista con imágenes y traces
+- ✅ **GET** `/api/properties/search?query=casa` - Búsqueda inteligente
+- ✅ **POST** `/api/owners` - Crear propietarios
+- ✅ **POST** `/api/properties` - Crear propiedades
+- ✅ **POST** `/api/propertyimages` - Agregar imágenes
+- ✅ **POST** `/api/propertytraces` - Agregar historial
+
+### Datos de prueba incluidos
+La guía incluye JSONs listos para usar con:
+- 👤 2 propietarios de ejemplo
+- 🏠 3 propiedades variadas
+- 🖼️ Imágenes de Unsplash
+- 📊 Historial de transacciones
+
+¡Todo listo para probar la API completa! 🚀
 - [ ] Paginación en consultas
 - [ ] Caché con Redis
 - [ ] Logging estructurado
